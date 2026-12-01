@@ -63,6 +63,7 @@ class Cell(object):
         'row_span': 'int',
         'width': 'float',
         'html_fragment': 'str',
+        'md_fragment': 'str',
         'images': 'list[ImageFragment]'
     }
 
@@ -82,10 +83,11 @@ class Cell(object):
         'row_span': 'RowSpan',
         'width': 'Width',
         'html_fragment': 'HtmlFragment',
+        'md_fragment': 'MDFragment',
         'images': 'Images'
     }
 
-    def __init__(self, is_no_border=None, margin=None, border=None, background_color=None, background_image_file=None, background_image_storage_file=None, alignment=None, default_cell_text_state=None, paragraphs=None, is_word_wrapped=None, vertical_alignment=None, col_span=None, row_span=None, width=None, html_fragment=None, images=None):
+    def __init__(self, is_no_border=None, margin=None, border=None, background_color=None, background_image_file=None, background_image_storage_file=None, alignment=None, default_cell_text_state=None, paragraphs=None, is_word_wrapped=None, vertical_alignment=None, col_span=None, row_span=None, width=None, html_fragment=None, md_fragment=None, images=None):
         """
         Cell - a model defined in Swagger
         """
@@ -105,6 +107,7 @@ class Cell(object):
         self._row_span = None
         self._width = None
         self._html_fragment = None
+        self._md_fragment = None
         self._images = None
 
         if is_no_border is not None:
@@ -137,6 +140,8 @@ class Cell(object):
           self.width = width
         if html_fragment is not None:
           self.html_fragment = html_fragment
+        if md_fragment is not None:
+          self.md_fragment = md_fragment
         if images is not None:
           self.images = images
 
@@ -484,6 +489,29 @@ class Cell(object):
         """
 
         self._html_fragment = html_fragment
+
+    @property
+    def md_fragment(self):
+        """
+        Gets the md_fragment of this Cell.
+        Gets or sets MD format fragment.
+
+        :return: The md_fragment of this Cell.
+        :rtype: str
+        """
+        return self._md_fragment
+
+    @md_fragment.setter
+    def md_fragment(self, md_fragment):
+        """
+        Sets the md_fragment of this Cell.
+        Gets or sets MD format fragment.
+
+        :param md_fragment: The md_fragment of this Cell.
+        :type: str
+        """
+
+        self._md_fragment = md_fragment
 
     @property
     def images(self):
